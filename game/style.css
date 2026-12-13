@@ -1,0 +1,30 @@
+/* Lantern Tide page shell: the canvas is the whole game, letterboxed on a deep-water backdrop. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 50% 0%, #123a4a 0%, #081c28 55%, #04121c 100%);
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
